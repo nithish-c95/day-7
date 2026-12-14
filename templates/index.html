@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College FAQ Helper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">C</span>
+            <span>Campus<span class="brand-light">Help</span></span>
+        </a>
+        <nav>
+            <a class="nav-link active" href="/">Home</a>
+            <a class="nav-link" href="/about">About</a>
+            <button id="themeToggle" class="theme-button" type="button" aria-label="Toggle dark mode">☾</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR CAMPUS, MADE SIMPLE</span>
+                <h1>How can we <span>help you?</span></h1>
+                <p>Find quick answers to common college questions. Search the FAQs or ask your own question below.</p>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search admission, fees, library..." autocomplete="off">
+                    <kbd>Search</kbd>
+                </div>
+                <div class="quick-links">
+                    <span>Popular:</span>
+                    <button class="quick-search" data-search="admission">Admission</button>
+                    <button class="quick-search" data-search="fees">Fees</button>
+                    <button class="quick-search" data-search="hostel">Hostel</button>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
+                <div class="art-card">
+                    <div class="art-card-top"><span>✦</span><span>STUDENT SUPPORT</span></div>
+                    <div class="art-big">24/7</div>
+                    <div class="art-caption">Answers at your fingertips</div>
+                    <div class="art-dots"><i></i><i></i><i></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">QUICK ANSWERS</span>
+                    <h2>Frequently asked questions</h2>
+                    <p>Choose a topic to see helpful information.</p>
+                </div>
+                <span id="resultCount" class="result-count">6 topics</span>
+            </div>
+
+            <div class="category-row" id="categoryRow">
+                <button class="category-button selected" data-category="all">All topics</button>
+                <button class="category-button" data-category="admission">Admission</button>
+                <button class="category-button" data-category="campus">Campus life</button>
+                <button class="category-button" data-category="academics">Academics</button>
+            </div>
+
+            <div class="faq-grid" id="faqGrid">
+                <article class="faq-card" data-category="admission" data-search="admission apply join application eligibility">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon purple">✦</span><span>How can I apply for admission?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>Contact the college admission office or visit the official college website for application steps, eligibility and important dates.</p></div>
+                </article>
+                <article class="faq-card" data-category="admission" data-search="fees tuition payment scholarship">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon orange">₹</span><span>Where can I find the fee details?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>Contact the college accounts office for the latest fee structure, payment dates and scholarship information.</p></div>
+                </article>
+                <article class="faq-card" data-category="campus" data-search="library books timings resources">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon blue">▤</span><span>What facilities are available in the library?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>The library provides books, journals and study resources. Visit the library desk to learn about membership and opening hours.</p></div>
+                </article>
+                <article class="faq-card" data-category="campus" data-search="hostel accommodation room food">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon green">⌂</span><span>How do I get hostel information?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>Contact the college hostel office for room availability, accommodation details, fees and hostel rules.</p></div>
+                </article>
+                <article class="faq-card" data-category="academics" data-search="exam timetable schedule test">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon pink">✓</span><span>Where can I check the exam timetable?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>Check your department notice board or the official college portal for the latest exam timetable and announcements.</p></div>
+                </article>
+                <article class="faq-card" data-category="campus" data-search="contact phone office department help">
+                    <button class="faq-question" aria-expanded="false">
+                        <span class="faq-icon yellow">✉</span><span>Whom should I contact for help?</span><span class="chevron">＋</span>
+                    </button>
+                    <div class="faq-answer"><p>Contact your department office or the college reception. They can guide you to the right staff member.</p></div>
+                </article>
+            </div>
+            <p id="emptyState" class="empty-state" hidden>No matching FAQs. Try another search.</p>
+        </section>
+
+        <section class="ask-section">
+            <div class="ask-copy">
+                <span class="eyebrow">NEED MORE HELP?</span>
+                <h2>Ask your own question</h2>
+                <p>Type a question and the FAQ helper will try to find a matching answer.</p>
+            </div>
+            <form id="questionForm" class="ask-form">
+                <label for="questionInput">Your question</label>
+                <div class="ask-input-row">
+                    <input id="questionInput" name="question" type="text" placeholder="Example: How can I get hostel details?" maxlength="250" required>
+                    <button type="submit" id="askButton">Ask <span>→</span></button>
+                </div>
+                <div id="replyBox" class="reply-box" aria-live="polite" hidden></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <span>© 2026 CampusHelp · College FAQ Helper</span>
+        <a href="/about">About this project ↗</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

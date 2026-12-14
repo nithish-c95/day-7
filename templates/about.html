@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | CampusHelp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><span class="brand-icon">C</span><span>Campus<span class="brand-light">Help</span></span></a>
+        <nav><a class="nav-link" href="/">Home</a><a class="nav-link active" href="/about">About</a></nav>
+    </header>
+    <main class="about-main">
+        <span class="eyebrow">ABOUT THE PROJECT</span>
+        <h1>College FAQ Helper</h1>
+        <p>This is a beginner-friendly Python web application built using Flask. It helps students find answers to common college questions.</p>
+        <div class="about-list">
+            <div><strong>Frontend</strong><span>HTML, CSS and JavaScript</span></div>
+            <div><strong>Backend</strong><span>Python and Flask</span></div>
+            <div><strong>Features</strong><span>FAQ search, topic filters, expandable answers, dark mode and question response</span></div>
+        </div>
+        <a class="back-link" href="/">← Back to home</a>
+    </main>
+    <footer><span>© 2026 CampusHelp · College FAQ Helper</span><a href="/">Home</a></footer>
+</body>
+</html>
